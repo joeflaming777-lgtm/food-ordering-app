@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}QuickBite Delivery{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Online food ordering and delivery system</p>
+      <h1>Order your meal, pay securely, and track every delivery step.</h1>
+      <p class="hero-text">
+        This website demonstrates Python, OOP, database storage, and exception handling through a
+        real-world food-tech workflow. Users can browse the menu, place orders, apply promo codes,
+        choose payment methods, and monitor delivery progress.
+      </p>
+      <div class="hero-tags">
+        <span>Flask + SQLite</span>
+        <span>Cart + Checkout</span>
+        <span>Promo Codes</span>
+        <span>Live Tracking</span>
+      </div>
+    </div>
+
+    <aside class="hero-panel reveal">
+      <p class="mini-label">Why this project works</p>
+      <div class="hero-stat">
+        <span>Core modules</span>
+        <strong>6</strong>
+      </div>
+      <ul class="feature-list">
+        <li>Menu management</li>
+        <li>Order processing</li>
+        <li>Payment validation</li>
+        <li>Promo handling</li>
+        <li>Delivery tracking</li>
+        <li>Order history</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="promo-bar reveal">
+    <div>
+      <p class="mini-label">Available promo codes</p>
+      <h2>Use one of these during checkout.</h2>
+    </div>
+    <div class="promo-grid">
+      {% for promo in promos %}
+        <article class="promo-card">
+          <strong>{{ promo.code }}</strong>
+          <p>{{ promo.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="workspace">
+    <section class="menu-column">
+      <div class="section-head reveal">
+        <p class="eyebrow">Browse menu</p>
+        <h2 id="menu">Popular dishes from QuickBite.</h2>
+      </div>
+
+      <div class="category-filter reveal" id="category-filter">
+        <button class="chip is-active" data-category="All" type="button">All</button>
+        {% for category in menu_items | map(attribute='category') | unique | list %}
+          <button class="chip" data-category="{{ category }}" type="button">{{ category }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="menu-grid">
+        {% for item in menu_items %}
+          <article class="menu-card reveal" data-category="{{ item.category }}">
+            <img src="{{ item.image }}" alt="{{ item.name }}">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="category-pill">{{ item.category }}</span>
+                <span class="prep-pill">{{ item.prep_time }}</span>
+              </div>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
+              <div class="menu-card-bottom">
+                <strong>Rs. {{ "%.0f"|format(item.price) }}</strong>
+                <button
+                  class="button button-solid add-to-cart"
+                  type="button"
+                  data-id="{{ item.id }}"
+                  data-name="{{ item.name }}"
+                  data-price="{{ item.price }}"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <aside class="checkout-column">
+      <form class="checkout-card reveal" method="post" action="{{ url_for('place_order') }}" id="checkout">
+        <div class="section-head compact">
+          <p class="eyebrow">Checkout</p>
+          <h2>Place an order.</h2>
+        </div>
+
+        <div class="cart-box">
+          <div class="cart-header">
+            <strong>Your cart</strong>
+            <span id="cart-count">0 items</span>
+          </div>
+          <div class="cart-items" id="cart-items">
+            <p class="empty-state">Your cart is empty. Add a dish to begin.</p>
+          </div>
+          <div class="totals">
+            <div>
+              <span>Subtotal</span>
+              <strong id="cart-subtotal">Rs. 0</strong>
+            </div>
+            <div>
+              <span>Delivery fee</span>
+              <strong id="cart-delivery">Rs. 40 or free above Rs. 500</strong>
+            </div>
+          </div>
+        </div>
+
+        <input type="hidden" id="cart-data" name="cart" value="[]">
+
+        <div class="field-grid">
+          <label>
+            Customer name
+            <input type="text" name="customer_name" placeholder="Enter your name" required>
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone" placeholder="9876543210" required>
+          </label>
+          <label class="full-span">
+            Delivery address
+            <textarea name="address" rows="3" placeholder="House number, area, city" required></textarea>
+          </label>
+          <label>
+            Promo code
+            <input type="text" name="promo_code" placeholder="SAVE10">
+          </label>
+          <label>
+            Payment method
+            <select name="payment_method" id="payment-method" required>
+              <option value="">Choose one</option>
+              <option value="cash">Cash on Delivery</option>
+              <option value="card">Card Payment</option>
+              <option value="upi">UPI Payment</option>
+            </select>
+          </label>
+          <label class="full-span">
+            Payment reference
+            <input
+              type="text"
+              name="payment_reference"
+              id="payment-reference"
+              placeholder="Card last digits or name@bank for UPI"
+            >
+          </label>
+        </div>
+
+        <button class="button button-solid full-width" type="submit">Confirm Order</button>
+      </form>
+
+      <section class="status-card reveal" id="tracking">
+        <div class="section-head compact">
+          <p class="eyebrow">Delivery tracking</p>
+          <h2>Update order progress.</h2>
+        </div>
+
+        {% if active_orders %}
+          <div class="active-orders">
+            {% for order in active_orders %}
+              <article class="active-order">
+                <div class="active-order-top">
+                  <div>
+                    <strong>Order #{{ order.id }}</strong>
+                    <p>{{ order.customer_name }} | {{ order.current_status }}</p>
+                  </div>
+                  <a class="text-link" href="{{ url_for('track_order', order_id=order.id) }}">Track</a>
+                </div>
+
+                <div class="mini-items">
+                  {% for item in order.items %}
+                    <span>{{ item.quantity }}x {{ item.item_name }}</span>
+                  {% endfor %}
+                </div>
+
+                <form class="status-form" method="post" action="{{ url_for('update_status', order_id=order.id) }}">
+                  <select name="status">
+                    {% for status in status_flow %}
+                      <option value="{{ status }}" {% if status == order.current_status %}selected{% endif %}>
+                        {{ status }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                  <button class="button button-ghost" type="submit">Update</button>
+                </form>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-state">No active orders yet. Place a food order to start the delivery flow.</p>
+        {% endif %}
+      </section>
+    </aside>
+  </section>
+{% endblock %}

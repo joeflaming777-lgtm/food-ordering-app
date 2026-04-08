@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinPilot AI Coach</title>
+  <meta
+    name="description"
+    content="A finance chatbot dashboard that tracks monthly financial health and provides practical next-step advice."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Sora:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <span class="brand-mark"></span>
+        <span>FinPilot AI Coach</span>
+      </a>
+      <nav class="nav">
+        <a href="#tracker">Tracker</a>
+        <a href="#chatbot">Chatbot</a>
+        <a href="#playbook">Playbook</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Personal finance command center</p>
+          <h1>Track your money state and get action-focused advice in one chat.</h1>
+          <p class="hero-text">
+            This finance bot reviews your monthly income, spending, savings, debt, and goals
+            to spot pressure points and suggest practical next moves.
+          </p>
+          <div class="hero-points">
+            <span>Budget health</span>
+            <span>Debt pressure</span>
+            <span>Emergency fund readiness</span>
+            <span>Goal-based suggestions</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal">
+          <p class="panel-label">Snapshot</p>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Analysis engine ready
+          </div>
+          <div class="hero-metric">
+            <span>Focus score</span>
+            <strong id="hero-score">72</strong>
+          </div>
+          <p class="hero-panel-copy">
+            Enter your current numbers and FinPilot will summarize your position,
+            flag risks, and recommend the strongest next steps.
+          </p>
+        </aside>
+      </section>
+
+      <section class="workspace" id="tracker">
+        <form class="finance-form card reveal" id="finance-form">
+          <div class="section-heading">
+            <p class="eyebrow">Tracker</p>
+            <h2>Update your monthly financial state.</h2>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Monthly income
+              <input id="income" name="income" type="number" min="0" step="0.01" value="5000" required>
+            </label>
+            <label>
+              Monthly expenses
+              <input id="expenses" name="expenses" type="number" min="0" step="0.01" value="3200" required>
+            </label>
+            <label>
+              Current savings
+              <input id="savings" name="savings" type="number" min="0" step="0.01" value="9000" required>
+            </label>
+            <label>
+              Total debt
+              <input id="debt" name="debt" type="number" min="0" step="0.01" value="6500" required>
+            </label>
+            <label>
+              Monthly debt payment
+              <input id="debtPayment" name="debtPayment" type="number" min="0" step="0.01" value="450" required>
+            </label>
+            <label>
+              Target goal
+              <select id="goal" name="goal">
+                <option value="emergency">Build emergency fund</option>
+                <option value="debt">Pay down debt</option>
+                <option value="home">Save for a home</option>
+                <option value="invest">Start investing</option>
+                <option value="retirement">Strengthen retirement</option>
+              </select>
+            </label>
+            <label>
+              Risk comfort
+              <select id="risk" name="risk">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+            <label>
+              Main question for the bot
+              <input
+                id="question"
+                name="question"
+                type="text"
+                value="How can I improve my finances this month?"
+                placeholder="What do you want help with?"
+              >
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-solid" type="submit">Analyze finances</button>
+            <button class="button button-ghost" type="button" id="load-demo">Load higher-risk example</button>
+          </div>
+        </form>
+
+        <section class="analysis-panel reveal" id="chatbot">
+          <div class="card summary-card">
+            <div class="section-heading">
+              <p class="eyebrow">Live summary</p>
+              <h2>Your current money health.</h2>
+            </div>
+
+            <div class="summary-grid">
+              <article>
+                <span>Net monthly cash flow</span>
+                <strong id="cash-flow">$0</strong>
+              </article>
+              <article>
+                <span>Savings runway</span>
+                <strong id="runway">0 months</strong>
+              </article>
+              <article>
+                <span>Debt load</span>
+                <strong id="debt-ratio">0%</strong>
+              </article>
+              <article>
+                <span>Money health score</span>
+                <strong id="health-score">0/100</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="card chat-card">
+            <div class="chat-header">
+              <div>
+                <p class="eyebrow">Chatbot</p>
+                <h2>FinPilot advice feed.</h2>
+              </div>
+              <span class="chat-badge">Rule-based coaching</span>
+            </div>
+
+            <div class="chat-thread" id="chat-thread" aria-live="polite">
+              <article class="message assistant">
+                <p class="message-label">FinPilot</p>
+                <p>
+                  Share your numbers and I will assess stability, identify the biggest issue,
+                  and give you a short solution plan for the next 30 days.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="playbook reveal" id="playbook">
+        <div class="card playbook-card">
+          <div class="section-heading">
+            <p class="eyebrow">Playbook</p>
+            <h2>How this finance bot thinks.</h2>
+          </div>
+          <div class="playbook-grid">
+            <article>
+              <strong>1. Stabilize</strong>
+              <p>Protect monthly cash flow and build emergency coverage before stretching into higher-risk moves.</p>
+            </article>
+            <article>
+              <strong>2. Reduce drag</strong>
+              <p>Flag debt or spending patterns that keep your income from compounding into stronger savings.</p>
+            </article>
+            <article>
+              <strong>3. Match the goal</strong>
+              <p>Advice changes based on whether the current priority is safety, debt reduction, or long-term growth.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

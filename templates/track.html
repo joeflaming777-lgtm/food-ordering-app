@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Track Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero reveal">
+    <div>
+      <p class="eyebrow">Track delivery</p>
+      <h1>Order #{{ order.id }} is currently {{ order.current_status }}.</h1>
+      <p class="hero-text">
+        Customer: {{ order.customer_name }} | Payment: {{ order.payment_method }} | Total: Rs. {{ "%.0f"|format(order.total_amount) }}
+      </p>
+    </div>
+    <a class="button button-ghost" href="{{ url_for('home') }}">Back to Home</a>
+  </section>
+
+  <section class="tracking-layout">
+    <article class="card-panel reveal">
+      <div class="section-head compact">
+        <p class="eyebrow">Status timeline</p>
+        <h2>Delivery progress</h2>
+      </div>
+
+      <div class="timeline" id="timeline" data-order-id="{{ order.id }}">
+        {% for status in status_flow %}
+          <div
+            class="timeline-step {% if status == order.current_status %}current{% endif %} {% if status in order.status_log | map(attribute='status') | list %}done{% endif %}"
+            data-status="{{ status }}"
+          >
+            <span class="timeline-dot"></span>
+            <div>
+              <strong>{{ status }}</strong>
+              <p>
+                {% set matching = order.status_log | selectattr('status', 'equalto', status) | list %}
+                {% if matching %}
+                  {{ matching[-1].updated_at }}
+                {% else %}
+                  Waiting for update
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <form class="status-form spacious" method="post" action="{{ url_for('update_status', order_id=order.id) }}">
+        <select name="status">
+          {% for status in status_flow %}
+            <option value="{{ status }}" {% if status == order.current_status %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+        <button class="button button-solid" type="submit">Advance Status</button>
+      </form>
+    </article>
+
+    <article class="card-panel reveal">
+      <div class="section-head compact">
+        <p class="eyebrow">Order summary</p>
+        <h2>Items and payment</h2>
+      </div>
+
+      <div class="detail-stack">
+        <div class="detail-row"><span>Phone</span><strong>{{ order.phone }}</strong></div>
+        <div class="detail-row"><span>Address</span><strong>{{ order.address }}</strong></div>
+        <div class="detail-row"><span>Subtotal</span><strong>Rs. {{ "%.0f"|format(order.subtotal) }}</strong></div>
+        <div class="detail-row"><span>Discount</span><strong>Rs. {{ "%.0f"|format(order.discount_amount) }}</strong></div>
+        <div class="detail-row"><span>Delivery fee</span><strong>Rs. {{ "%.0f"|format(order.delivery_fee) }}</strong></div>
+        <div class="detail-row"><span>Payment status</span><strong>{{ order.payment_status }}</strong></div>
+      </div>
+
+      <div class="ordered-items">
+        {% for item in order.items %}
+          <article class="ordered-item">
+            <span>{{ item.quantity }}x {{ item.item_name }}</span>
+            <strong>Rs. {{ "%.0f"|format(item.line_total) }}</strong>
+          </article>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+{% endblock %}

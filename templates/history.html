@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+  <section class="page-hero reveal">
+    <div>
+      <p class="eyebrow">Order history</p>
+      <h1>All food orders in one place.</h1>
+      <p class="hero-text">
+        This page shows stored orders from the SQLite database, which helps demonstrate persistent data management.
+      </p>
+    </div>
+    <a class="button button-ghost" href="{{ url_for('home') }}">Place New Order</a>
+  </section>
+
+  <section class="history-grid">
+    {% if orders %}
+      {% for order in orders %}
+        <article class="history-card reveal">
+          <div class="history-card-top">
+            <div>
+              <strong>Order #{{ order.id }}</strong>
+              <p>{{ order.customer_name }} | {{ order.created_at }}</p>
+            </div>
+            <span class="status-badge">{{ order.current_status }}</span>
+          </div>
+
+          <div class="detail-stack">
+            <div class="detail-row"><span>Phone</span><strong>{{ order.phone }}</strong></div>
+            <div class="detail-row"><span>Payment</span><strong>{{ order.payment_method }}</strong></div>
+            <div class="detail-row"><span>Total</span><strong>Rs. {{ "%.0f"|format(order.total_amount) }}</strong></div>
+            <div class="detail-row"><span>Promo</span><strong>{{ order.promo_code or "No promo" }}</strong></div>
+          </div>
+
+          <div class="mini-items">
+            {% for item in order.items %}
+              <span>{{ item.quantity }}x {{ item.item_name }}</span>
+            {% endfor %}
+          </div>
+
+          <a class="text-link" href="{{ url_for('track_order', order_id=order.id) }}">Open tracking page</a>
+        </article>
+      {% endfor %}
+    {% else %}
+      <article class="history-card reveal">
+        <p class="empty-state">No orders found yet. Place an order to build the history list.</p>
+      </article>
+    {% endif %}
+  </section>
+{% endblock %}
