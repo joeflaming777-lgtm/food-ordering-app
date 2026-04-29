@@ -20,21 +20,6 @@
       </div>
     </div>
 
-    <aside class="hero-panel reveal">
-      <p class="mini-label">Why this project works</p>
-      <div class="hero-stat">
-        <span>Core modules</span>
-        <strong>6</strong>
-      </div>
-      <ul class="feature-list">
-        <li>Menu management</li>
-        <li>Order processing</li>
-        <li>Payment validation</li>
-        <li>Promo handling</li>
-        <li>Delivery tracking</li>
-        <li>Order history</li>
-      </ul>
-    </aside>
   </section>
 
   <section class="promo-bar reveal">
@@ -183,7 +168,7 @@
                 </div>
 
                 <div class="mini-items">
-                  {% for item in order.items %}
+                  {% for item in order['items'] %}
                     <span>{{ item.quantity }}x {{ item.item_name }}</span>
                   {% endfor %}
                 </div>

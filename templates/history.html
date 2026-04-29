@@ -34,7 +34,7 @@
           </div>
 
           <div class="mini-items">
-            {% for item in order.items %}
+            {% for item in order['items'] %}
               <span>{{ item.quantity }}x {{ item.item_name }}</span>
             {% endfor %}
           </div>

@@ -211,7 +211,7 @@ class DatabaseManager:
                 "Burgers",
                 149.0,
                 "Crunchy veg patty, lettuce, tomato, cheese, and smoky sauce.",
-                "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+                "/static/images/classic_veg_burger.png",
                 "18 min",
             ),
             (
@@ -219,7 +219,7 @@ class DatabaseManager:
                 "Wraps",
                 189.0,
                 "Grilled paneer, mint mayo, onion, and spiced peppers in a soft wrap.",
-                "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
+                "/static/images/paneer_tikka_wrap.png",
                 "20 min",
             ),
             (
@@ -227,7 +227,7 @@ class DatabaseManager:
                 "Pizza",
                 279.0,
                 "Thin-crust pizza with basil, mozzarella, and house tomato sauce.",
-                "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80",
+                "/static/images/margherita_pizza.png",
                 "25 min",
             ),
             (
@@ -235,7 +235,7 @@ class DatabaseManager:
                 "Rice Bowls",
                 249.0,
                 "Layered basmati rice, saffron chicken, and cooling raita on the side.",
-                "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80",
+                "/static/images/chicken_biryani_bowl.png",
                 "28 min",
             ),
             (
@@ -243,7 +243,7 @@ class DatabaseManager:
                 "Sides",
                 99.0,
                 "Crisp fries tossed in peri peri seasoning with garlic dip.",
-                "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=900&q=80",
+                "/static/images/peri_peri_fries.png",
                 "12 min",
             ),
             (
@@ -251,7 +251,7 @@ class DatabaseManager:
                 "Beverages",
                 89.0,
                 "Creamy chilled coffee with chocolate drizzle and crushed ice.",
-                "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
+                "/static/images/cold_coffee.png",
                 "8 min",
             ),
             (
@@ -259,7 +259,7 @@ class DatabaseManager:
                 "Desserts",
                 129.0,
                 "Warm chocolate cake with a gooey center and vanilla sprinkle.",
-                "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80",
+                "/static/images/chocolate_lava_cake.png",
                 "15 min",
             ),
             (
@@ -267,7 +267,7 @@ class DatabaseManager:
                 "Combos",
                 599.0,
                 "Two burgers, one pizza, fries, and two cold coffees for group orders.",
-                "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+                "/static/images/family_combo.png",
                 "30 min",
             ),
         ]

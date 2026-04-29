@@ -69,7 +69,7 @@
       </div>
 
       <div class="ordered-items">
-        {% for item in order.items %}
+        {% for item in order['items'] %}
           <article class="ordered-item">
             <span>{{ item.quantity }}x {{ item.item_name }}</span>
             <strong>Rs. {{ "%.0f"|format(item.line_total) }}</strong>
